@@ -21,7 +21,8 @@ async def shorten(link):
         async with aiohttp.ClientSession() as session:
             async with session.get(url) as resp:
                 data = await resp.json()
-                return data.get("shortenedUrl", link)
+                print(data)
+                return data.get("shortenedUrl") or link
     except Exception as e:
         print(e)
         return link
